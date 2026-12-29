@@ -1,4 +1,5 @@
 %define debug_package %{nil}
+%define __strip /bin/true
 
 Name:           osu-lazer
 Version:        %{_osu_version}
@@ -23,7 +24,10 @@ Requires:       libXrandr
 Requires:       libXext
 Requires:       libXi
 Requires:       libXcursor
-Requires:       wayland-client
+Requires:       libwayland-client
+Requires:       libwayland-egl
+Requires:       libwayland-cursor
+Requires:       libxkbcommon
 Requires:       alsa-lib
 Requires:       pulseaudio-libs
 Requires:       desktop-file-utils
@@ -44,10 +48,10 @@ cp -a publish/. %{buildroot}%{_libdir}/osu-lazer/
 chmod 0755 %{buildroot}%{_libdir}/osu-lazer/osu!
 
 install -d %{buildroot}%{_bindir}
-cat > %{buildroot}%{_bindir}/osu-lazer <<'WRAPPER'
+cat > %{buildroot}%{_bindir}/osu-lazer <<WRAPPER
 #!/bin/sh
 export OSU_EXTERNAL_UPDATE_PROVIDER=1
-exec /usr/lib64/osu-lazer/osu! "$@"
+exec %{_libdir}/osu-lazer/osu! "\$@"
 WRAPPER
 chmod 0755 %{buildroot}%{_bindir}/osu-lazer
 
@@ -75,5 +79,5 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/osu-lazer.desktop
 %{_datadir}/applications/osu-lazer.desktop
 
 %changelog
-* Tue Dec 29 2026 Lymeeee <mr_xunyu@163.com> - %{_osu_version}-%{_osu_release}
+* %{_build_date} Lymeeee <mr_xunyu@163.com> - %{_osu_version}-%{_osu_release}
 - Automated Fedora 45 aarch64 build from upstream ppy/osu

@@ -34,9 +34,11 @@ cp /work/upstream-src/assets/lazer.png /tmp/osu-stage/"osu-lazer-${OSU_VERSION}"
 
 tar -C /tmp/osu-stage -czf ~/rpmbuild/SOURCES/"osu-lazer-${OSU_VERSION}.tar.gz" "osu-lazer-${OSU_VERSION}"
 
+BUILD_DATE="$(LC_ALL=C date '+%a %b %d %Y')"
 rpmbuild -bb \
     --define "_osu_version ${OSU_VERSION}" \
     --define "_osu_release ${OSU_REL}" \
+    --define "_build_date ${BUILD_DATE}" \
     /work/packaging/osu-lazer.spec
 
 cp ~/rpmbuild/RPMS/aarch64/*.rpm /work/out-rpm/

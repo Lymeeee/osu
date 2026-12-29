@@ -57,7 +57,7 @@ jobs:
           fi
 
           skip="false"
-          if [ "$FORCE" != "true" ]; then
+          if [ "$FORCE" != "true" ] && [ "${GITHUB_EVENT_NAME}" != "push" ]; then
             if gh release view "$tag" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null | grep -q '\.aarch64\.rpm$'; then
               skip="true"
               echo "Release $tag already contains an aarch64 RPM; skipping."
